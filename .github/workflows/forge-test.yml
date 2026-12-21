@@ -1,0 +1,28 @@
+name: Foundry tests (manual)
+
+# Manual-only trigger: run on demand, not on push or pull request.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+# Read-only token; the workflow only checks out and compiles/tests the repo.
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    name: SLH-DSA-SHA2-128s verifier
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1
+        with:
+          version: v1.5.0
+      - name: Build
+        run: forge build
+      - name: Test
+        run: forge test -vv
