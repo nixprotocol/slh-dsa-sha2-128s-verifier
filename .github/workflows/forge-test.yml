@@ -1,7 +1,10 @@
-name: Foundry tests (manual)
+name: Foundry tests
 
-# Manual-only trigger: run on demand, not on push or pull request.
+# Run on pull requests and pushes to main; keep manual dispatch for release checks.
 on:
+  pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
