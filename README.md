@@ -159,7 +159,9 @@ produces a cross-chain address.
 On the reference EVM setup (Foundry/solc 0.8.28, via-IR, optimizer 200 runs), a
 valid SLH-DSA-SHA2-128s verification measured approximately **1,050,000 gas**
 using ~2,087 SHA-256 precompile calls for one valid vector (NixWallet reference
-benchmark; not re-measured by this repository's tests). Verification cost is
+benchmark). `testValidVectorGasSnapshot` in this repository measures the same
+path locally (observed ~1,077,000 gas for the first vector) and enforces a
+900,000–1,200,000 gas band to catch drift. Verification cost is
 input-dependent because WOTS+ chain lengths depend on the signed node and
 checksum digits: a valid verification performs a theoretical 570–3,825 SHA-256
 precompile calls (H_msg/MGF1: 2; FORS leaf/auth nodes and roots compression:

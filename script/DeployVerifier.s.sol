@@ -3,6 +3,7 @@ pragma solidity ^0.8.28;
 
 import {SLHDSA_SHA2_128s_Verifier} from "../src/SLHDSA_SHA2_128s_Verifier.sol";
 
+/// @dev Minimal inline Vm interface so this script has no forge-std dependency.
 interface Vm {
     function startBroadcast() external;
     function stopBroadcast() external;
