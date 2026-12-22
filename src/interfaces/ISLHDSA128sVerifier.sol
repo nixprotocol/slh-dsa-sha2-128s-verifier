@@ -13,7 +13,7 @@ interface ISLHDSA128sVerifier {
         view
         returns (bool valid);
 
-    function schemeVersionId() external view returns (bytes32);
+    function schemeVersionId() external pure returns (bytes32);
 
-    function version() external view returns (bytes32);
+    function version() external pure returns (bytes32);
 }

@@ -1,6 +1,7 @@
 cache/
 out/
 broadcast/
+audit/
 .env
 .env.*
 !.env.example
