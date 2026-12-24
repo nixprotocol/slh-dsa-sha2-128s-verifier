@@ -24,13 +24,15 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1
         with:
-          version: v1.5.0
+          version: v1.11.0
       - name: Build
         run: forge build
       - name: Format
         # src/ and src/interfaces/ are kept byte-identical to the NixWallet source.
         run: forge fmt --check test/Verifier128s.t.sol script/DeployVerifier.s.sol
       - name: Lint
+        # The two require-revert-in-loop warnings in src/ are expected: that file
+        # is kept byte-identical to the NixWallet source. forge lint exits 0.
         run: forge lint
       - name: Test
         run: forge test -vv
